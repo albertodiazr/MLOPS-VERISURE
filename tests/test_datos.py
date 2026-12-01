@@ -32,3 +32,9 @@ def test_variables_noche_y_fin_de_semana():
     assert X.loc[0, "noche"] == 1 and X.loc[1, "noche"] == 0
     assert X.loc[1, "fin_de_semana"] == 1  # 3 de enero de 2026 es sábado
     assert list(y) == [1, 0]
+
+def test_quita_tiempos_cero():
+    df = eventos(tiempo_resp_s=[0, 55])
+    resultado = limpiar(df)
+    assert len(resultado) == 1
+    assert resultado["tiempo_resp_s"].iloc[0] == 55
